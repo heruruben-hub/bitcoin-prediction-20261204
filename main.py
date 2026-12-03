@@ -2,15 +2,22 @@
 """Bitcoin Prediction Price Tomorrow — one-line entry for make.fun."""
 from pathlib import Path
 
+PRICE = "$61,420"
 ENTRY = (
-    "Tomorrow BTC closes at $61,420 — not because the charts insist, "
+    f"Tomorrow BTC closes at {PRICE} — not because the charts insist, "
     "but because every dip keeps meeting a buyer braver than me."
 )
 
 
+def validate(entry: str) -> None:
+    """Entry must be one short line that actually names the price."""
+    assert "\n" not in entry
+    assert len(entry) <= 199, len(entry)
+    assert PRICE in entry
+
+
 def main() -> None:
-    assert "\n" not in ENTRY
-    assert len(ENTRY) <= 199, len(ENTRY)
+    validate(ENTRY)
     try:
         out = Path("/output/entry.txt")
         out.parent.mkdir(parents=True, exist_ok=True)
